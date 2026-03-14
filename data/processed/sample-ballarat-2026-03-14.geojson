@@ -1,0 +1,589 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "totalPoints": 25,
+    "pctGood": "36.0",
+    "pctMarginal": "32.0",
+    "pctPoor": "16.0",
+    "pctNoSignal": "16.0",
+    "startTime": "2024-03-14T07:10:00.000Z",
+    "endTime": "2024-03-14T07:34:00.000Z"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.9631,
+          -37.8136
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:10:00.000Z",
+        "signal_dbm": -75.0,
+        "quality": "good",
+        "colour": "#22c55e",
+        "carrier": "Telstra",
+        "cell_id": 12345678,
+        "pci": 101,
+        "tac": 12345,
+        "act": "LTE",
+        "speed_kmh": 0.0,
+        "direction": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.9589,
+          -37.8142
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:11:00.000Z",
+        "signal_dbm": -78.0,
+        "quality": "good",
+        "colour": "#22c55e",
+        "carrier": "Telstra",
+        "cell_id": 12345678,
+        "pci": 101,
+        "tac": 12345,
+        "act": "LTE",
+        "speed_kmh": 45.0,
+        "direction": 270.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.932,
+          -37.81
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:12:00.000Z",
+        "signal_dbm": -82.0,
+        "quality": "good",
+        "colour": "#22c55e",
+        "carrier": "Telstra",
+        "cell_id": 12345679,
+        "pci": 102,
+        "tac": 12345,
+        "act": "LTE",
+        "speed_kmh": 110.0,
+        "direction": 280.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.895,
+          -37.798
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:13:00.000Z",
+        "signal_dbm": -88.0,
+        "quality": "marginal",
+        "colour": "#eab308",
+        "carrier": "Telstra",
+        "cell_id": 12345680,
+        "pci": 103,
+        "tac": 12346,
+        "act": "LTE",
+        "speed_kmh": 130.0,
+        "direction": 275.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.86,
+          -37.785
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:14:00.000Z",
+        "signal_dbm": -92.0,
+        "quality": "marginal",
+        "colour": "#eab308",
+        "carrier": "Telstra",
+        "cell_id": 12345681,
+        "pci": 104,
+        "tac": 12346,
+        "act": "LTE",
+        "speed_kmh": 125.0,
+        "direction": 270.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.82,
+          -37.772
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:15:00.000Z",
+        "signal_dbm": -97.0,
+        "quality": "marginal",
+        "colour": "#eab308",
+        "carrier": "Telstra",
+        "cell_id": 12345682,
+        "pci": 105,
+        "tac": 12347,
+        "act": "LTE",
+        "speed_kmh": 120.0,
+        "direction": 265.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.78,
+          -37.76
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:16:00.000Z",
+        "signal_dbm": -103.0,
+        "quality": "poor",
+        "colour": "#ef4444",
+        "carrier": "Telstra",
+        "cell_id": 12345683,
+        "pci": 106,
+        "tac": 12347,
+        "act": "LTE",
+        "speed_kmh": 115.0,
+        "direction": 260.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.74,
+          -37.75
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:17:00.000Z",
+        "signal_dbm": -110.0,
+        "quality": "poor",
+        "colour": "#ef4444",
+        "carrier": "Telstra",
+        "cell_id": 12345684,
+        "pci": 107,
+        "tac": 12348,
+        "act": "LTE",
+        "speed_kmh": 118.0,
+        "direction": 265.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.7,
+          -37.74
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:18:00.000Z",
+        "signal_dbm": -140.0,
+        "quality": "none",
+        "colour": "#1a1a1a",
+        "carrier": "Telstra",
+        "cell_id": 0,
+        "pci": 0,
+        "tac": 0,
+        "act": "No service",
+        "speed_kmh": 120.0,
+        "direction": 270.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.66,
+          -37.73
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:19:00.000Z",
+        "signal_dbm": -140.0,
+        "quality": "none",
+        "colour": "#1a1a1a",
+        "carrier": "Telstra",
+        "cell_id": 0,
+        "pci": 0,
+        "tac": 0,
+        "act": "No service",
+        "speed_kmh": 122.0,
+        "direction": 270.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.62,
+          -37.72
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:20:00.000Z",
+        "signal_dbm": -140.0,
+        "quality": "none",
+        "colour": "#1a1a1a",
+        "carrier": "Telstra",
+        "cell_id": 0,
+        "pci": 0,
+        "tac": 0,
+        "act": "No service",
+        "speed_kmh": 118.0,
+        "direction": 268.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.58,
+          -37.71
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:21:00.000Z",
+        "signal_dbm": -108.0,
+        "quality": "poor",
+        "colour": "#ef4444",
+        "carrier": "Telstra",
+        "cell_id": 12345690,
+        "pci": 110,
+        "tac": 12349,
+        "act": "LTE",
+        "speed_kmh": 115.0,
+        "direction": 265.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.54,
+          -37.695
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:22:00.000Z",
+        "signal_dbm": -95.0,
+        "quality": "marginal",
+        "colour": "#eab308",
+        "carrier": "Telstra",
+        "cell_id": 12345691,
+        "pci": 111,
+        "tac": 12349,
+        "act": "LTE",
+        "speed_kmh": 120.0,
+        "direction": 262.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.5,
+          -37.68
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:23:00.000Z",
+        "signal_dbm": -87.0,
+        "quality": "marginal",
+        "colour": "#eab308",
+        "carrier": "Telstra",
+        "cell_id": 12345692,
+        "pci": 112,
+        "tac": 12350,
+        "act": "LTE",
+        "speed_kmh": 125.0,
+        "direction": 260.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.46,
+          -37.665
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:24:00.000Z",
+        "signal_dbm": -80.0,
+        "quality": "good",
+        "colour": "#22c55e",
+        "carrier": "Telstra",
+        "cell_id": 12345693,
+        "pci": 113,
+        "tac": 12350,
+        "act": "LTE",
+        "speed_kmh": 110.0,
+        "direction": 258.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.42,
+          -37.65
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:25:00.000Z",
+        "signal_dbm": -76.0,
+        "quality": "good",
+        "colour": "#22c55e",
+        "carrier": "Telstra",
+        "cell_id": 12345694,
+        "pci": 114,
+        "tac": 12351,
+        "act": "LTE",
+        "speed_kmh": 105.0,
+        "direction": 255.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.38,
+          -37.635
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:26:00.000Z",
+        "signal_dbm": -84.0,
+        "quality": "good",
+        "colour": "#22c55e",
+        "carrier": "Telstra",
+        "cell_id": 12345695,
+        "pci": 115,
+        "tac": 12351,
+        "act": "NR",
+        "speed_kmh": 100.0,
+        "direction": 252.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.34,
+          -37.62
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:27:00.000Z",
+        "signal_dbm": -90.0,
+        "quality": "marginal",
+        "colour": "#eab308",
+        "carrier": "Telstra",
+        "cell_id": 12345696,
+        "pci": 116,
+        "tac": 12352,
+        "act": "LTE",
+        "speed_kmh": 95.0,
+        "direction": 250.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.3,
+          -37.605
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:28:00.000Z",
+        "signal_dbm": -98.0,
+        "quality": "marginal",
+        "colour": "#eab308",
+        "carrier": "Telstra",
+        "cell_id": 12345697,
+        "pci": 117,
+        "tac": 12352,
+        "act": "LTE",
+        "speed_kmh": 90.0,
+        "direction": 248.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.26,
+          -37.59
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:29:00.000Z",
+        "signal_dbm": -140.0,
+        "quality": "none",
+        "colour": "#1a1a1a",
+        "carrier": "Telstra",
+        "cell_id": 0,
+        "pci": 0,
+        "tac": 0,
+        "act": "No service",
+        "speed_kmh": 92.0,
+        "direction": 250.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.22,
+          -37.575
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:30:00.000Z",
+        "signal_dbm": -105.0,
+        "quality": "poor",
+        "colour": "#ef4444",
+        "carrier": "Telstra",
+        "cell_id": 12345700,
+        "pci": 120,
+        "tac": 12353,
+        "act": "LTE",
+        "speed_kmh": 95.0,
+        "direction": 252.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.18,
+          -37.56
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:31:00.000Z",
+        "signal_dbm": -88.0,
+        "quality": "marginal",
+        "colour": "#eab308",
+        "carrier": "Telstra",
+        "cell_id": 12345701,
+        "pci": 121,
+        "tac": 12353,
+        "act": "LTE",
+        "speed_kmh": 100.0,
+        "direction": 255.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.15,
+          -37.55
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:32:00.000Z",
+        "signal_dbm": -78.0,
+        "quality": "good",
+        "colour": "#22c55e",
+        "carrier": "Telstra",
+        "cell_id": 12345702,
+        "pci": 122,
+        "tac": 12354,
+        "act": "LTE",
+        "speed_kmh": 80.0,
+        "direction": 258.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.12,
+          -37.545
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:33:00.000Z",
+        "signal_dbm": -72.0,
+        "quality": "good",
+        "colour": "#22c55e",
+        "carrier": "Telstra",
+        "cell_id": 12345703,
+        "pci": 123,
+        "tac": 12354,
+        "act": "NR",
+        "speed_kmh": 50.0,
+        "direction": 260.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.09,
+          -37.542
+        ]
+      },
+      "properties": {
+        "timestamp": "2024-03-14T07:34:00.000Z",
+        "signal_dbm": -68.0,
+        "quality": "good",
+        "colour": "#22c55e",
+        "carrier": "Telstra",
+        "cell_id": 12345704,
+        "pci": 124,
+        "tac": 12355,
+        "act": "NR",
+        "speed_kmh": 20.0,
+        "direction": 262.0
+      }
+    }
+  ]
+}
