@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware Inventory &amp; BOM — Data on the Train</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumb"><a href="index.html">Data on the Train</a> / Hardware Inventory</nav>
+
+<h1>Hardware Inventory &amp; Bill of Materials</h1>
+<p class="sub">What's on hand, what to acquire, and a grant-justifiable build. Items link to the <a href="index.html#approaches">approach</a> they serve.</p>
+
+<div class="callout headline">
+  <strong class="lead">Headline recommendation</strong>
+  For grant-funded group use: <strong><a href="https://www.peplink.com/products/max-transit-series/">Peplink MAX Transit Duo</a></strong> (dual-modem cellular gateway with <a href="approaches/02-dual-sim-bonding.html">SpeedFusion bonding</a>) + <strong>2× <a href="https://poynting.tech/antennas/puck-2/">Poynting PUCK-2</a></strong> <a href="approaches/01-antenna-router.html">window antennas</a>. ~$1,790 hardware, ~$60/mo recurring.
+</div>
+
+<h2>On hand</h2>
+<table>
+  <tr><th>Item</th><th>Model</th><th>Role</th><th>Notes</th></tr>
+  <tr><td>WiFi Router</td><td>Linksys WRT1900ACS</td><td>WiFi AP</td><td>4× external antennas, 1.6 GHz dual-core, AC1900. <strong>WiFi only — no cellular modem.</strong> Could serve as a high-power WiFi AP downstream of a cellular gateway. Supports OpenWrt.</td></tr>
+</table>
+
+<h2>To acquire</h2>
+
+<h3>Tier 1 — Cellular gateway <span class="badge">required</span></h3>
+<p>The core piece — connects to 4G/5G cell towers via SIM card. Dual-modem options enable <a href="approaches/02-dual-sim-bonding.html">carrier bonding</a>.</p>
+<table>
+  <tr><th>Option</th><th>Price (AUD)</th><th>Cellular</th><th>SIM</th><th>Ext. Ant.</th><th>Battery</th><th>Power</th><th>Notes</th></tr>
+  <tr><td><strong><a href="https://www.peplink.com/products/max-transit-series/">Peplink MAX Transit Duo</a></strong></td><td>~$1,200</td><td>Dual 4G/5G</td><td>2</td><td>4× SMA</td><td>No</td><td>12V DC</td><td>Best for group use. Dual-modem SD-WAN bonding built in. Carrier-grade.</td></tr>
+  <tr><td><strong>Peplink MAX BR1 Pro 5G</strong></td><td>~$900</td><td>5G</td><td>1</td><td>4× SMA</td><td>No</td><td>12V DC</td><td>Single modem, still excellent.</td></tr>
+  <tr><td><strong><a href="https://www.gl-inet.com/products/gl-x3000/">GL.iNet GL-X3000 (Spitz AX)</a></strong></td><td>~$400</td><td>5G</td><td>2</td><td>4× SMA</td><td>No</td><td>USB-C PD</td><td>Good price/features. OpenWrt-based. Dual SIM (single modem).</td></tr>
+  <tr><td><strong>GL.iNet GL-XE3000 (Puli AX)</strong></td><td>~$450</td><td>5G</td><td>2</td><td>4× SMA</td><td>7000mAh</td><td>Built-in</td><td>Same as X3000 but with built-in battery.</td></tr>
+  <tr><td><strong>Netgear MR6450</strong></td><td>~$500</td><td>5G</td><td>1</td><td>2× TS-9</td><td>Built-in</td><td>USB-C</td><td>Portable, simple. Fewer antenna ports.</td></tr>
+  <tr><td><strong>Teltonika RUTX50</strong></td><td>~$600</td><td>5G</td><td>2</td><td>4× SMA</td><td>No</td><td>9–50V DC</td><td>Industrial grade, very configurable.</td></tr>
+</table>
+<div class="callout note">
+  <strong class="lead">Why the Transit Duo for group use</strong>
+  Dual modems = two carriers at once (Telstra + Optus); SpeedFusion bonding built in (no extra software); designed for vehicle/transit use; enterprise warranty.
+</div>
+
+<h3 id="tier-2">Tier 2 — Window antennas <span class="badge">required</span></h3>
+<p>See <a href="approaches/01-antenna-router.html">Approach 1</a> for why window-mounting is the highest-leverage move and how MIMO matching works.</p>
+<table>
+  <tr><th>Option</th><th>Price (AUD)</th><th>Type</th><th>Bands</th><th>Mount</th><th>Notes</th></tr>
+  <tr><td><strong><a href="https://poynting.tech/antennas/puck-5/">Poynting PUCK-5</a></strong></td><td>~$250</td><td>4×4 MIMO</td><td>617–6000 MHz</td><td>Adhesive/magnetic</td><td>Best — 4×4 MIMO for full 5G.</td></tr>
+  <tr><td><strong>Poynting PUCK-2</strong></td><td>~$150</td><td>2×2 MIMO</td><td>698–3800 MHz</td><td>Suction cup</td><td>Simpler, adequate for 4G.</td></tr>
+  <tr><td><strong>Panorama B4BE-7-27-5SP</strong></td><td>~$200</td><td>4×4 MIMO</td><td>698–3800 MHz</td><td>Bracket/adhesive</td><td>Panel form factor.</td></tr>
+  <tr><td><strong>Taoglas Storm MA411</strong></td><td>~$120</td><td>2×2 MIMO</td><td>698–3800 MHz</td><td>Adhesive</td><td>Flat, low-profile.</td></tr>
+  <tr><td>Generic MIMO window antenna</td><td>~$40–80</td><td>2×2 MIMO</td><td>Varies</td><td>Suction</td><td>Budget testing option.</td></tr>
+</table>
+<p><strong>Recommendation:</strong> Poynting PUCK-5 (matches 4×4 MIMO routers). For the Transit Duo's dual modems, consider <strong>2× PUCK-2</strong> — one per modem, on different windows for spatial diversity.</p>
+
+<details>
+<summary>Tier 3 — Power · Tier 4 — Bonding software · Tier 5 — Nice-to-haves</summary>
+
+<h3>Tier 3 — Power <span class="badge">required if no built-in battery</span></h3>
+<table>
+  <tr><th>Option</th><th>Price (AUD)</th><th>Capacity</th><th>Output</th><th>Notes</th></tr>
+  <tr><td><strong>EcoFlow River 2</strong></td><td>~$400</td><td>256 Wh</td><td>AC + USB-C PD + 12V</td><td>Powers everything, 3+ hours.</td></tr>
+  <tr><td><strong>Anker 737 PowerCore</strong></td><td>~$250</td><td>140 Wh</td><td>USB-C 140W PD</td><td>Enough for a single trip if router uses USB-C.</td></tr>
+  <tr><td><strong>12V LiFePO4 pack</strong></td><td>~$150</td><td>100–200 Wh</td><td>12V DC</td><td>Direct 12V for Peplink/Teltonika, no inverter loss.</td></tr>
+</table>
+
+<h3>Tier 4 — Software / bonding <span class="badge">optional, recommended</span></h3>
+<table>
+  <tr><th>Option</th><th>Price (AUD)</th><th>Type</th><th>Notes</th></tr>
+  <tr><td><strong>Peplink SpeedFusion</strong></td><td>Included w/ Peplink</td><td>Hardware bonding</td><td>Built into Transit Duo.</td></tr>
+  <tr><td><strong><a href="https://speedify.com/">Speedify</a></strong></td><td>~$10/mo</td><td>Software bonding</td><td>Alternative if not using Peplink.</td></tr>
+  <tr><td><strong><a href="https://www.openmptcprouter.com/">OpenMPTCProuter</a></strong></td><td>Free</td><td>DIY bonding</td><td>Needs a VPS, more setup.</td></tr>
+</table>
+
+<h3>Tier 5 — Nice-to-haves</h3>
+<table>
+  <tr><th>Option</th><th>Price (AUD)</th><th>Role</th><th>Notes</th></tr>
+  <tr><td>Linksys WRT1900ACS (on hand)</td><td>$0</td><td>WiFi AP</td><td>Chain behind cellular router for stronger group WiFi.</td></tr>
+  <tr><td><a href="approaches/04-satellite.html">Starlink Mini</a></td><td>~$600 + $135/mo</td><td>Satellite fallback</td><td>Backup for total blackspots, if sky view works through window.</td></tr>
+  <tr><td><a href="approaches/05-mesh-lora.html">Meshtastic nodes</a> (3–5×)</td><td>~$200 total</td><td>Text mesh</td><td>Low-bandwidth backup + fun grant-reporting demo.</td></tr>
+</table>
+</details>
+
+<h2>Bill of materials — recommended build</h2>
+<p>For a robust, grant-justifiable group connectivity kit:</p>
+<table>
+  <tr><th>#</th><th>Item</th><th>Qty</th><th>Unit (AUD)</th><th>Total</th><th>Justification</th></tr>
+  <tr><td>1</td><td>Peplink MAX Transit Duo</td><td>1</td><td>$1,200</td><td>$1,200</td><td>Dual-modem cellular gateway with bonding</td></tr>
+  <tr><td>2</td><td>Poynting PUCK-2 antenna</td><td>2</td><td>$150</td><td>$300</td><td>2×2 MIMO window antennas (one per modem)</td></tr>
+  <tr><td>3</td><td>SMA cables (0.5m, low-loss)</td><td>4</td><td>$15</td><td>$60</td><td>Connect antennas to router</td></tr>
+  <tr><td>4</td><td>Telstra prepaid SIM</td><td>1</td><td>$30/mo</td><td>—</td><td>Primary carrier (best regional)</td></tr>
+  <tr><td>5</td><td>Optus prepaid SIM</td><td>1</td><td>$30/mo</td><td>—</td><td>Secondary carrier (redundancy)</td></tr>
+  <tr><td>6</td><td>12V LiFePO4 battery</td><td>1</td><td>$150</td><td>$150</td><td>Power for 3+ hour runtime</td></tr>
+  <tr><td>7</td><td>Linksys WRT1900ACS</td><td>1</td><td>$0</td><td>$0</td><td>WiFi AP for group (on hand)</td></tr>
+  <tr><td>8</td><td>Pelican/hard case</td><td>1</td><td>$80</td><td>$80</td><td>Transport and protection</td></tr>
+  <tr class="total"><td colspan="4">Total hardware</td><td>~$1,790</td><td></td></tr>
+  <tr class="total"><td colspan="4">Monthly recurring</td><td>~$60/mo</td><td>Dual SIM plans</td></tr>
+</table>
+
+<details>
+<summary>Budget build (if testing first) — ~$490</summary>
+<table>
+  <tr><th>#</th><th>Item</th><th>Qty</th><th>Unit (AUD)</th><th>Total</th></tr>
+  <tr><td>1</td><td>GL.iNet GL-X3000</td><td>1</td><td>$400</td><td>$400</td></tr>
+  <tr><td>2</td><td>Generic MIMO window antenna</td><td>1</td><td>$60</td><td>$60</td></tr>
+  <tr><td>3</td><td>SMA cables (0.5m)</td><td>2</td><td>$15</td><td>$30</td></tr>
+  <tr><td>4</td><td>Telstra prepaid SIM</td><td>1</td><td>$30/mo</td><td>—</td></tr>
+  <tr><td>5</td><td>USB-C PD battery (100Wh)</td><td>1</td><td>$0</td><td>$0 (on hand)</td></tr>
+  <tr class="total"><td colspan="4">Total</td><td>~$490</td></tr>
+</table>
+</details>
+
+<footer><a href="index.html">← Back to docs hub</a></footer>
+
+</body>
+</html>

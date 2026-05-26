@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approach 3: Store-and-Forward / DTN — Data on the Train</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumb"><a href="../index.html">Data on the Train</a> / Approaches / 3 · Store-and-Forward</nav>
+
+<h1>Approach 3 — Store-and-Forward / Delay-Tolerant Networking</h1>
+<div class="badges">
+  <span class="badge research">Research</span>
+  <span class="badge medium">Medium–Hard</span>
+  <span class="badge">Free (open-source)</span>
+</div>
+
+<div class="callout headline">
+  <strong class="lead">For gaps no antenna can fix</strong>
+  Some blackspots on both routes run 10–15 minutes. No amount of antenna or carrier bonding fixes "no tower in range." For these, handle disconnection gracefully — and map the gaps so you can pre-fetch before hitting them.
+</div>
+
+<h2>Strategies</h2>
+
+<h3>1. Aggressive pre-fetching <span class="badge">simplest</span></h3>
+<p>When connected, pull down everything you might need: <code>git fetch</code>/<code>pull</code> active repos; email sync (IMAP IDLE → local cache); save tabs for offline reading (SingleFile); Google Docs / Notion offline mode. Handles most use cases.</p>
+
+<h3>2. MQTT with QoS 1/2</h3>
+<p>For IoT/telemetry or chat-style messaging: messages queue locally during disconnection and deliver when connectivity resumes. QoS 1 = at-least-once, QoS 2 = exactly-once. Mosquitto broker on a cloud server, client on the train.</p>
+
+<h3>3. Delay-Tolerant Networking (DTN)</h3>
+<ul>
+  <li><strong><a href="https://github.com/dtn7/dtn7-rs">dtn7-rs</a></strong> — Rust implementation of Bundle Protocol 7 (<a href="https://www.rfc-editor.org/rfc/rfc9171.html">RFC 9171</a>).</li>
+  <li><strong>IBR-DTN</strong> — C++ implementation, more mature.</li>
+  <li>Designed for exactly this scenario: bundles data during blackspots, forwards when a link is available.</li>
+</ul>
+
+<h3>4. Blackspot mapping</h3>
+<p>To make pre-fetching smarter, map the blackspots: log GPS + signal strength along the route, build a model ("in 2 minutes you'll lose signal for 8 minutes"), trigger aggressive sync before known blackspots.</p>
+<div class="callout note">
+  <strong class="lead">This is the project's data pipeline</strong>
+  Capture with the <a href="../field-logging-checklist.html">field logging checklist</a> (Network Cell Info Lite → CSV), convert with <code>tools/signal-logger/</code> (CSV → GeoJSON), and view on <code>tools/blackspot-map/</code> (Leaflet). The resulting map is the evidence that justifies the grant.
+</div>
+
+<h2>Potential project: route signal map</h2>
+<pre>Melbourne ━━━━━━━━ Bacchus Marsh ╌╌╌╌╌ Ballan ━━━━━━━━ Ballarat
+           strong      ↑ gorge = weak        strong</pre>
+<p>Data per sample: timestamp · GPS coordinates · carrier · RSRP, RSRQ, SINR · cell ID, band. Output: GeoJSON or KML showing coverage quality along the route.</p>
+
+<h2>Next steps</h2>
+<ul class="check">
+  <li>Decide which strategy fits the use case.</li>
+  <li>For mapping: set up logging on a test journey (<a href="../field-logging-checklist.html">checklist</a>).</li>
+  <li>For DTN: evaluate dtn7-rs as a local relay.</li>
+  <li>Known blackspots feed candidate <a href="05-mesh-lora.html">LoRa relay sites</a>.</li>
+</ul>
+
+<footer><a href="02-dual-sim-bonding.html">← Approach 2</a> · <a href="../index.html">Docs hub</a> · Next: <a href="04-satellite.html">Approach 4 — Satellite →</a></footer>
+
+</body>
+</html>

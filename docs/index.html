@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data on the Train — Docs</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Data on the Train</h1>
+<p class="sub">Portable connectivity kit + open-source tools for V/Line regional rail (Melbourne–Ballarat, Melbourne–Bendigo). Build evidence of signal blackspots to win grant funding, then build a full solution.</p>
+
+<div class="callout note">
+  <strong class="lead">The thesis in one line</strong>
+  A train carriage is a Faraday cage. Move the antenna to the window, bond two carriers across the gaps, and degrade gracefully where there's no tower at all — then prove where the gaps are with hard data.
+</div>
+
+<h2>The data pipeline</h2>
+<div class="pipeline">
+CSV (Network Cell Info Lite) &rarr; signal-logger (Dart) &rarr; GeoJSON &rarr; blackspot-map (Leaflet.js)
+</div>
+<p>Capture signal on a ride with the <a href="field-logging-checklist.html">field logging checklist</a>, convert it with <code>tools/signal-logger/</code>, and view it on <code>tools/blackspot-map/</code>. The blackspot data is what justifies the grant; the kit below is what the grant funds.</p>
+
+<h2 id="approaches">Connectivity approaches</h2>
+<p>Five strategies, ordered <strong>near-term &rarr; blue-sky</strong>. The first is testable today; the last is community infrastructure. They stack — antenna + bonding + store-and-forward is the realistic kit.</p>
+
+<div class="cards">
+  <a class="card" href="approaches/01-antenna-router.html">
+    <div class="step">Approach 1 · ready to test</div>
+    <div class="t">External antenna + router</div>
+    <div class="d">Move the antenna to the window. Recovers 10–20 dB through the carriage. The highest-leverage, lowest-effort win.</div>
+  </a>
+  <a class="card" href="approaches/02-dual-sim-bonding.html">
+    <div class="step">Approach 2 · research</div>
+    <div class="t">Dual-SIM bonding / SD-WAN</div>
+    <div class="d">Telstra + Optus simultaneously. Where one carrier drops, the other carries. Software or hardware bonding.</div>
+  </a>
+  <a class="card" href="approaches/03-store-and-forward.html">
+    <div class="step">Approach 3 · research</div>
+    <div class="t">Store-and-forward / DTN</div>
+    <div class="d">For 10–15 min blackspots no antenna can fix: pre-fetch, queue, and sync gracefully across the gap.</div>
+  </a>
+  <a class="card" href="approaches/04-satellite.html">
+    <div class="step">Approach 4 · research</div>
+    <div class="t">Satellite</div>
+    <div class="d">Starlink Mini / BGAN as guaranteed-connectivity fallback. Hard on a train (power, sky view) — also an advocacy angle.</div>
+  </a>
+  <a class="card" href="approaches/05-mesh-lora.html">
+    <div class="step">Approach 5 · blue sky</div>
+    <div class="t">Mesh / LoRa relay</div>
+    <div class="d">Solar LoRa nodes on hills along the corridor. A community infrastructure project, not a personal hack.</div>
+  </a>
+  <a class="card" href="hardware-inventory.html">
+    <div class="step">Reference</div>
+    <div class="t">Hardware inventory &amp; BOM</div>
+    <div class="d">What's on hand, what to acquire, and a grant-justifiable bill of materials (~$1,790 build / ~$490 budget).</div>
+  </a>
+</div>
+
+<h2>Field procedure</h2>
+<div class="cards">
+  <a class="card" href="field-logging-checklist.html">
+    <div class="step">Checklist</div>
+    <div class="t">Field logging checklist</div>
+    <div class="d">Pre-ride and on-ride steps for capturing a signal log with Network Cell Info Lite. Hard-won troubleshooting included.</div>
+  </a>
+</div>
+
+<h2>Lineage</h2>
+<p>This project builds <strong>technical imagination infrastructure</strong> in the lineage of the <a href="https://www.imaginationinfrastructuring.com/">Imagination Infrastructure movement</a> — same mission, the connectivity layer of the stack.</p>
+
+<footer>
+Part of the <strong>Imagineering</strong> workspace. Source docs live in <code>docs/</code>; tools in <code>tools/</code>.
+</footer>
+
+</body>
+</html>
