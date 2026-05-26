@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Approach 3: Store-and-Forward / DTN — Data on the Train</title>
+<title>Approach 3: Store-and-Forward / DTN - Data on the Train</title>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
 <nav class="crumb"><a href="../index.html">Data on the Train</a> / Approaches / 3 · Store-and-Forward</nav>
 
-<h1>Approach 3 — Store-and-Forward / Delay-Tolerant Networking</h1>
+<h1>Approach 3 - Store-and-Forward / Delay-Tolerant Networking</h1>
 <div class="badges">
   <span class="badge research">Research</span>
   <span class="badge medium">Medium–Hard</span>
@@ -19,7 +19,7 @@
 
 <div class="callout headline">
   <strong class="lead">For gaps no antenna can fix</strong>
-  Some blackspots on both routes run 10–15 minutes. No amount of antenna or carrier bonding fixes "no tower in range." For these, handle disconnection gracefully — and map the gaps so you can pre-fetch before hitting them.
+  Some blackspots on both routes run 10–15 minutes. No amount of antenna or carrier bonding fixes "no tower in range." For these, handle disconnection gracefully - and map the gaps so you can pre-fetch before hitting them.
 </div>
 
 <h2>Strategies</h2>
@@ -32,8 +32,8 @@
 
 <h3>3. Delay-Tolerant Networking (DTN)</h3>
 <ul>
-  <li><strong><a href="https://github.com/dtn7/dtn7-rs">dtn7-rs</a></strong> — Rust implementation of Bundle Protocol 7 (<a href="https://www.rfc-editor.org/rfc/rfc9171.html">RFC 9171</a>).</li>
-  <li><strong>IBR-DTN</strong> — C++ implementation, more mature.</li>
+  <li><strong><a href="https://github.com/dtn7/dtn7-rs">dtn7-rs</a></strong> - Rust implementation of Bundle Protocol 7 (<a href="https://www.rfc-editor.org/rfc/rfc9171.html">RFC 9171</a>).</li>
+  <li><strong>IBR-DTN</strong> - C++ implementation, more mature.</li>
   <li>Designed for exactly this scenario: bundles data during blackspots, forwards when a link is available.</li>
 </ul>
 
@@ -57,7 +57,7 @@
   <li>Known blackspots feed candidate <a href="05-mesh-lora.html">LoRa relay sites</a>.</li>
 </ul>
 
-<footer><a href="02-dual-sim-bonding.html">← Approach 2</a> · <a href="../index.html">Docs hub</a> · Next: <a href="04-satellite.html">Approach 4 — Satellite →</a></footer>
+<footer><a href="02-dual-sim-bonding.html">← Approach 2</a> · <a href="../index.html">Docs hub</a> · Next: <a href="04-satellite.html">Approach 4 - Satellite →</a></footer>
 
 </body>
 </html>
