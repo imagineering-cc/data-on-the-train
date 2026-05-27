@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approach 5: Mesh / LoRa Relay - Data on the Train</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumb"><a href="../index.html">Data on the Train</a> / Approaches / 5 · Mesh / LoRa</nav>
+
+<h1>Approach 5 - Mesh / LoRa Relay Network</h1>
+<div class="badges">
+  <span class="badge bluesky">Blue sky</span>
+  <span class="badge hard">Hard (infrastructure)</span>
+  <span class="badge">$50–100 per node, many nodes</span>
+</div>
+
+<div class="callout headline">
+  <strong class="lead">Community infrastructure, not a personal hack</strong>
+  Solar-powered LoRa relay nodes on hills along the corridor could provide low-bandwidth connectivity in blackspots. Fun and worthwhile, but it needs coordination, permissions, and maintenance - best suited to the Meshtastic community or a local hackerspace.
+</div>
+
+<h2>Concept</h2>
+<p>Place solar-powered LoRa relay nodes on hills along the rail corridors to provide low-bandwidth connectivity in <a href="03-store-and-forward.html">blackspot areas</a>.</p>
+
+<h2>Technology</h2>
+
+<h3><a href="https://meshtastic.org/">Meshtastic</a></h3>
+<ul>
+  <li>Open-source LoRa mesh networking. Range: 10+ km line-of-sight per node.</li>
+  <li>Bandwidth: ~1–10 kbps (text/telemetry only).</li>
+  <li>Hardware: Heltec V3, LILYGO T-Beam, RAK WisBlock (~$30–50 each). Solar + battery for remote nodes.</li>
+  <li>Good for: text messaging, GPS tracking, sensor data. Not for: web, attachments, video.</li>
+</ul>
+
+<h3>Amateur radio packet</h3>
+<ul>
+  <li>Requires a Foundation licence (easy to get in Australia).</li>
+  <li>APRS: 1200 baud position/messaging. Winlink: email over radio (HF/VHF).</li>
+  <li>Legal for personal non-commercial use.</li>
+</ul>
+
+<h3>Community WiFi relays</h3>
+<p>More ambitious: directional WiFi links from hilltop to track-side. Needs community buy-in, site access, power. Could provide real bandwidth in specific blackspot areas.</p>
+
+<h2>Potential node locations (Ballarat line)</h2>
+<p>Key blackspot areas where relay nodes could help - these come straight from the <a href="03-store-and-forward.html">signal map</a>:</p>
+<ul>
+  <li><strong>Bacchus Marsh gorge</strong> - hills either side have line-of-sight to track.</li>
+  <li><strong>Between Ballan and Gordon</strong> - elevated farmland.</li>
+  <li><strong>Lethbridge area</strong> - flat but sparsely towered.</li>
+</ul>
+
+<h2>Verdict</h2>
+<div class="callout note">
+  A community infrastructure project, not a personal hack. Fun and worthwhile but requires coordination, permissions, and ongoing maintenance. Best suited for the Meshtastic community or a local hackerspace. The <a href="../hardware-inventory.html">inventory</a> lists 3–5 Meshtastic nodes as a nice-to-have for grant-reporting demos.
+</div>
+
+<h2>Next steps</h2>
+<ul class="check">
+  <li>Connect with the Melbourne Meshtastic community.</li>
+  <li>Identify candidate hilltop relay sites along both corridors.</li>
+  <li>Prototype a solar-powered relay node.</li>
+  <li>Assess legal requirements for fixed radio installations.</li>
+</ul>
+
+<footer><a href="04-satellite.html">← Approach 4</a> · <a href="../index.html">Docs hub</a></footer>
+
+</body>
+</html>

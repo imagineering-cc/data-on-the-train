@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approach 1: External Antenna + Router - Data on the Train</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumb"><a href="../index.html">Data on the Train</a> / Approaches / 1 · Antenna + Router</nav>
+
+<h1>Approach 1 - External Antenna + Mobile Router</h1>
+<div class="badges">
+  <span class="badge ready">Ready to test</span>
+  <span class="badge easy">Easy</span>
+  <span class="badge">~$150–250 AUD antennas</span>
+</div>
+
+<div class="callout headline">
+  <strong class="lead">The highest-leverage, lowest-effort win</strong>
+  A train carriage is a Faraday cage attenuating signal by 15–25 dB. Moving the antenna to the window recovers 10–20 dB - the difference between "no signal" and "usable 4G/5G." Start here.
+</div>
+
+<h2>Why this works</h2>
+<p>Train carriages are metal boxes - effectively a Faraday cage that attenuates mobile signal by 15–25 dB. Your phone's internal antenna is fighting both distance-to-tower <em>and</em> the carriage body. An external antenna on the window sits outside the worst of the attenuation. Even a window (not roof) mount recovers 10–20 dB.</p>
+
+<h2>Architecture</h2>
+<pre>┌─────────────────────────────────────────┐
+│  Train carriage                          │
+│                                          │
+│   ┌──────────┐   SMA cables   ┌───────┐  │
+│   │ 5G Router│◄──────────────►│Antenna│ ←─ suction-cupped to window
+│   │ (in bag) │   (30–50cm)    │(flat) │  │
+│   └────┬─────┘                └───────┘  │
+│        │ WiFi                            │
+│        ▼                                 │
+│   📱 💻 devices                          │
+└─────────────────────────────────────────┘</pre>
+
+<div class="callout note">
+  <strong class="lead">Key principle: separate router from antenna</strong>
+  The router does NOT go on the window - only the antennas do. Router → bag/tray table/seat pocket. Antennas → flat/puck antennas on the glass. Connect with short SMA or TS-9 cables.
+</div>
+
+<h2>Window-mount antenna options</h2>
+<p>Full pricing and the 4×4 vs 2×2 picks live in the <a href="../hardware-inventory.html#tier-2">hardware inventory</a>.</p>
+<table>
+  <tr><th>Antenna</th><th>Type</th><th>Size</th><th>Price (AUD)</th><th>Notes</th></tr>
+  <tr><td>Poynting PUCK-2</td><td>2×2 MIMO puck</td><td>~12cm dia, 2cm thick</td><td>~$150</td><td>Suction cup, wideband 698–3800 MHz</td></tr>
+  <tr><td>Taoglas Storm MA411</td><td>2×2 MIMO panel</td><td>~13×13cm</td><td>~$120</td><td>Flat, adhesive or suction mount</td></tr>
+  <tr><td>Generic LTE window antenna</td><td>2×2 MIMO</td><td>varies</td><td>~$40–80</td><td>Search "4G LTE window antenna MIMO SMA"</td></tr>
+  <tr><td>DIY patch antenna</td><td>single/MIMO</td><td>custom</td><td>~$20</td><td>Fun project</td></tr>
+</table>
+
+<details>
+<summary>Connector types &amp; why MIMO matters</summary>
+<h3>Antenna connector types</h3>
+<ul>
+  <li><strong>SMA female</strong> → most common on prosumer routers (GL.iNet, Peplink).</li>
+  <li><strong>TS-9</strong> → common on USB dongles and some Netgear/ZTE devices.</li>
+  <li>SMA↔TS-9 adapters are cheap and readily available.</li>
+</ul>
+<h3>MIMO matters</h3>
+<p>Modern 4G/5G uses MIMO (Multiple-Input, Multiple-Output) - typically 2×2 or 4×4. Match your antenna:</p>
+<ul>
+  <li><strong>2×2 MIMO</strong> = 2 ports, 2 cables → minimum for good performance.</li>
+  <li><strong>4×4 MIMO</strong> = 4 ports → ideal for 5G, bulkier.</li>
+  <li>A single antenna beats nothing but won't get MIMO spatial gains.</li>
+</ul>
+</details>
+
+<h2>V/Line train window notes</h2>
+<table>
+  <tr><th>Rolling stock</th><th>Window characteristics</th></tr>
+  <tr><td><strong>VLocity</strong> (modern DMU, most services)</td><td>Large windows, lightly tinted. Tint is NOT metallic - RF passes through reasonably well. Good candidate. Tray tables for router placement.</td></tr>
+  <tr><td><strong>Classic locomotive-hauled</strong> (older stock)</td><td>Heavier tint, sometimes metallic coating. Worse RF transparency - antenna may need to be right against glass. Test with a signal meter first.</td></tr>
+</table>
+
+<h2>Setup steps</h2>
+<ul class="check">
+  <li>Identify your router's antenna ports - count them, note connector type.</li>
+  <li>Get matching window-mount antennas - 2×2 MIMO minimum.</li>
+  <li>Get SMA cables if not included (keep short - every metre ≈ 1 dB loss).</li>
+  <li>On the train: suction-cup antenna to window → connect SMA cables → power router from USB-C battery → connect devices to router WiFi.</li>
+  <li>Test and compare with/without antenna using a signal app.</li>
+</ul>
+
+<h2>Power</h2>
+<p>Most 5G routers draw 10–20W. For a 90-minute journey: minimum 30 Wh (most 10,000 mAh USB-C banks); comfortable 100 Wh (return trip + margin). Confirm USB-C PD input, or carry the AC adapter + a portable inverter. Full options in the <a href="../hardware-inventory.html">inventory, Tier 3</a>.</p>
+
+<h2>Signal measurement</h2>
+<p>Validate the antenna is helping - measure before and after. See the <a href="../field-logging-checklist.html">field logging checklist</a> for the full Network Cell Info Lite procedure.</p>
+<ul>
+  <li><strong>Android:</strong> <em>Network Cell Info Lite</em> - RSRP, RSRQ, SINR.</li>
+  <li><strong>iOS:</strong> Field Test mode (<code>*3001#12345#*</code> in Phone app) - harder to read.</li>
+  <li><strong>Router web UI:</strong> most 5G routers show signal metrics.</li>
+</ul>
+<table>
+  <tr><th>Metric</th><th>Unusable</th><th>Marginal</th><th>Good</th><th>Excellent</th></tr>
+  <tr><td>RSRP (dBm)</td><td>&lt; -120</td><td>-120 to -105</td><td>-105 to -85</td><td>&gt; -85</td></tr>
+  <tr><td>SINR (dB)</td><td>&lt; 0</td><td>0 to 5</td><td>5 to 15</td><td>&gt; 15</td></tr>
+</table>
+
+<h2>Next steps</h2>
+<ul class="check">
+  <li>Identify router model and antenna connector type.</li>
+  <li>Source 2×2 MIMO window-mount antenna.</li>
+  <li>Test on a Ballarat or Bendigo service.</li>
+  <li>Log signal strength along the route (see <a href="03-store-and-forward.html">Approach 3 - blackspot mapping</a>).</li>
+  <li>Consider adding a second carrier (see <a href="02-dual-sim-bonding.html">Approach 2 - dual-SIM bonding</a>).</li>
+</ul>
+
+<footer><a href="../index.html">← Docs hub</a> · Next: <a href="02-dual-sim-bonding.html">Approach 2 - Dual-SIM bonding →</a></footer>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Logging Checklist - Data on the Train</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumb"><a href="index.html">Data on the Train</a> / Field Logging Checklist</nav>
+
+<h1>Field Logging Checklist</h1>
+<p class="sub">Capturing a signal log with <strong>Network Cell Info Lite</strong> (Android · M2Catalyst · free tier) → OpenCellID CSV → <code>tools/signal-logger/</code>. This is step one of the <a href="approaches/03-store-and-forward.html">blackspot-mapping</a> pipeline.</p>
+
+<div class="callout headline">
+  <strong class="lead">The one fact that matters: signal logging needs no mobile data.</strong>
+  The modem reports RSRP / cell info regardless of your data balance, and the CSV saves locally. A phone with zero data left is still a perfectly good logger - arguably ideal, since we're mapping the places where data <em>doesn't</em> work.
+</div>
+
+<h2>Where the controls live</h2>
+<p>Logging is <strong>not</strong> on its own tab - it lives <strong>inside the MAP tab</strong>. The left-hand icon column on the map:</p>
+<table>
+  <tr><th>Icon</th><th>What it does</th></tr>
+  <tr><td>⏸ / ▶ (circle)</td><td><strong>Updates toggle</strong> - the real start/stop. Shows ⏸ while running.</td></tr>
+  <tr><td>✓ (checkmark)</td><td><strong>Save log file</strong> - writes the CSV.</td></tr>
+  <tr><td>✕ (two X icons)</td><td>Discard / clear the current log.</td></tr>
+</table>
+<p><strong>Ground truth is the <code>M: 0, C: 0</code> counter</strong> (top-left of the map): <code>M</code> = measurements logged. Live gauges showing readings does <strong>not</strong> mean data is being recorded - only a rising <code>M</code> does.</p>
+
+<h2>One-time setup <span style="color:var(--muted);font-weight:normal">(once per phone)</span></h2>
+<ul class="check">
+  <li>Install <strong>Network Cell Info Lite</strong> (Play Store, Wilysis / M2Catalyst).</li>
+  <li><strong>Location → Allow all the time</strong> (needs GPS in the background to tag each sample).</li>
+  <li><strong>⚙ Settings → Database →</strong> set export format to <strong>OpenCellID CSV</strong> - the header variant the signal-logger auto-detects, no conversion needed.</li>
+  <li><strong>⚙ Settings → Measurements → keep updates ON</strong> so logging continues when the screen leaves the Map tab (critical for a multi-hour ride).</li>
+  <li>Optionally tighten <strong>Settings → Measurements → minimum measurements time interval</strong> for denser sampling.</li>
+</ul>
+
+<h2>Pre-departure <span style="color:var(--muted);font-weight:normal">(on the platform, before the train moves)</span></h2>
+<ul class="check">
+  <li>Open the app → <strong>MAP</strong> tab.</li>
+  <li>Tap the <strong>updates toggle</strong> so it shows ⏸ (running). Confirm <strong><code>M:</code> climbs above 0.</strong></li>
+  <li><strong>Test-save now:</strong> tap <strong>✓</strong>. Confirm success (no <code>Error saving Log file!</code> toast). A failed save caught at the station beats one caught at home.</li>
+  <li>Position the phone <strong>by the window</strong> - line-of-sight to towers matters for honest readings.</li>
+</ul>
+
+<h2>During the ride</h2>
+<ul class="check">
+  <li>Leave it running. Map background will be <strong>grey/blank</strong> (base tiles need data you may not have) - cosmetic only; coordinates are still GPS-tagged and saved.</li>
+  <li>Glance at <code>M:</code> occasionally to confirm it's still incrementing.</li>
+</ul>
+
+<h2>End of ride</h2>
+<ul class="check">
+  <li>Tap <strong>✓</strong> to save the final log file.</li>
+  <li>File lands in the on-device <code>Network Cell Info</code> folder.</li>
+</ul>
+
+<h2>Getting the CSV off the phone</h2>
+<p>No rush, no data needed in the moment - do this at home.</p>
+<div class="callout warn">
+  <strong class="lead">The app's share icon (⬦, top-right) is an "invite a friend" link, NOT a data export.</strong> Don't rely on it.
+</div>
+<ul class="check">
+  <li>Copy the CSV out of the on-device <code>Network Cell Info</code> folder - via a file manager app, USB to a laptop, or by syncing that folder to Drive.</li>
+  <li>Drop it in <code>data/rides/</code> named by date and route, e.g. <code>2026-03-20-melbourne-ballarat.csv</code>.</li>
+  <li>Run the logger:
+    <pre><code>cd tools/signal-logger
+dart run bin/signal_logger.dart \
+  -i ../../data/rides/&lt;file&gt;.csv \
+  -o ../../data/processed/&lt;file&gt;.geojson</code></pre>
+  </li>
+</ul>
+
+<details>
+<summary>Troubleshooting - hard-won from the 2026-05 Geelong session</summary>
+<table>
+  <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+  <tr>
+    <td><code>OpenCellID: Error saving Log file!</code></td>
+    <td>App trying to reach OpenCellID's <em>online</em> DB with no connection; the purely-local save succeeds on retry.</td>
+    <td>Retry <strong>✓</strong>. Local save does not need data.</td>
+  </tr>
+  <tr>
+    <td>Map is grey/blank</td>
+    <td>Base map tiles need mobile data.</td>
+    <td>Ignore - cosmetic. GPS coordinates still logged.</td>
+  </tr>
+  <tr>
+    <td>No "All files access" toggle for the app</td>
+    <td>This Lite build doesn't request all-files access; it isn't in <strong>Settings → Apps → Special app access → All files access</strong>.</td>
+    <td>Not needed - local save works without it; retrieve the file from the <code>Network Cell Info</code> folder directly.</td>
+  </tr>
+  <tr>
+    <td>Looking for an in-app "export" / "share" of the data</td>
+    <td>The share icon only <em>invites people to the app</em> - it does not export your log.</td>
+    <td>Copy the CSV from the <code>Network Cell Info</code> folder via file manager / USB / Drive sync.</td>
+  </tr>
+  <tr>
+    <td><code>M:</code> stuck at 0</td>
+    <td>Updates not toggled on, or location permission missing.</td>
+    <td>Toggle updates (⏸ showing); set Location to <em>Allow all the time</em>.</td>
+  </tr>
+</table>
+</details>
+
+<details>
+<summary>Lite-tier caveat - do we ever need Pro?</summary>
+<p>Some richer export formats (e.g. CMWF Pro, with extra metrics like RSSNR / xARFCN / Band) are gated behind the paid <strong>Network Cell Info Pro</strong>. The free <strong>OpenCellID CSV</strong> is sufficient for blackspot mapping. Revisit Pro only if we find we need the extra fields.</p>
+</details>
+
+<footer><a href="index.html">← Docs hub</a> · Related: <a href="approaches/01-antenna-router.html">Approach 1 - measuring antenna gain</a> · <a href="approaches/03-store-and-forward.html">Approach 3 - blackspot mapping</a></footer>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Rides — Data on the Train</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumb"><a href="index.html">Data on the Train</a> / Signal Rides</nav>
+
+<h1>Signal Rides</h1>
+<p class="sub">Captured signal logs, processed to GeoJSON. Each ride is evidence of coverage along a corridor - the raw material for the <a href="grant-readiness.html">grant case</a>.</p>
+
+<div class="callout note">
+  <strong class="lead">How to view a ride on the map</strong>
+  The <code>tools/blackspot-map/</code> viewer loads files locally (it has no server). To see a ride: <strong>open the map</strong>, then <strong>drag the downloaded GeoJSON onto it</strong> - or use the map's file picker. Download links are below.
+</div>
+
+<h2>Rides</h2>
+<table>
+  <tr><th>Date</th><th>Route</th><th>Points</th><th>Unusable</th><th>Quality split</th><th>Actions</th></tr>
+  <tr>
+    <td>14 Mar 2024 <br><small>(sample data)</small></td>
+    <td>Melbourne - Ballarat</td>
+    <td>25</td>
+    <td><strong>32%</strong><br><small>poor + none</small></td>
+    <td>36% good · 32% marginal · 16% poor · 16% none</td>
+    <td>
+      <a href="../tools/blackspot-map/index.html">Open map</a><br>
+      <a href="../data/processed/sample-ballarat-2026-03-14.geojson" download>Download GeoJSON</a>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary>What's in each ride file</summary>
+<p>A GeoJSON <code>FeatureCollection</code> with one <code>Point</code> per measurement, plus top-level summary properties (<code>totalPoints</code>, <code>pctGood</code>, <code>pctMarginal</code>, <code>pctPoor</code>, <code>pctNoSignal</code>, <code>startTime</code>, <code>endTime</code>). Each point carries <code>signal_dbm</code>, <code>quality</code>, <code>carrier</code>, <code>cell_id</code>, <code>pci</code>, <code>tac</code>, <code>act</code>, and <code>speed_kmh</code>. Coordinates are <code>[longitude, latitude]</code> per the GeoJSON spec.</p>
+<p>Quality thresholds (RSRP): good &gt; -85 dBm · marginal &gt; -100 · poor &gt; -120 · none ≤ -120.</p>
+</details>
+
+<h2>Adding a ride</h2>
+<p>Capture with the <a href="field-logging-checklist.html">field logging checklist</a>, then convert the CSV:</p>
+<pre><code>cd tools/signal-logger
+dart run bin/signal_logger.dart \
+  -i ../../data/rides/&lt;file&gt;.csv \
+  -o ../../data/processed/&lt;file&gt;.geojson</code></pre>
+<p>Drop the new <code>.geojson</code> into <code>data/processed/</code> and add a row above.</p>
+
+<footer><a href="index.html">← Docs hub</a> · Related: <a href="grant-readiness.html">Grant readiness</a> · <a href="approaches/03-store-and-forward.html">Approach 3 - blackspot mapping</a></footer>
+
+</body>
+</html>
