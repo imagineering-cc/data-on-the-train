@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grant Readiness — Data on the Train</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumb"><a href="index.html">Data on the Train</a> / Grant Readiness</nav>
+
+<h1>Grant Readiness</h1>
+<p class="sub">The evidence narrative for a connectivity grant: the problem, the proof, the proposed kit, and what funding would build.</p>
+
+<div class="callout headline">
+  <strong class="lead">The problem, in one number</strong>
+  On a sample run of the Melbourne-Ballarat corridor, <strong>32% of measurements were poor or had no usable signal</strong> - nearly a third of the journey. Regional rail passengers cannot reliably work, study, or stay connected.
+</div>
+
+<h2>The evidence</h2>
+<p>We capture real signal data on the train and map it - this is what turns "the signal is bad" into a defensible claim.</p>
+<ul>
+  <li><a href="rides.html">Signal rides</a> - captured logs with per-ride quality breakdowns, downloadable as GeoJSON.</li>
+  <li><a href="../tools/blackspot-map/index.html">Blackspot map</a> - load a ride to see coverage quality plotted along the route.</li>
+  <li>Capture method: <a href="field-logging-checklist.html">field logging checklist</a> (reproducible, low-cost, no special hardware).</li>
+</ul>
+<div class="callout note">
+  More rides strengthen the case. The pipeline is built and waiting - each additional corridor logged adds coverage at near-zero marginal cost.
+</div>
+
+<h2>The proposed kit</h2>
+<p>What the grant would fund: a portable, group-shareable connectivity kit. The headline build is a dual-modem cellular gateway with bonding plus window antennas - roughly <strong>$1,790 hardware, $60/month recurring</strong>. Full options and justification in the <a href="hardware-inventory.html">hardware inventory and bill of materials</a>.</p>
+
+<h2>The approaches</h2>
+<p>The kit is grounded in five researched strategies, ordered near-term to blue-sky:</p>
+<ol>
+  <li><a href="approaches/01-antenna-router.html">External antenna + router</a> - the highest-leverage fix, testable today.</li>
+  <li><a href="approaches/02-dual-sim-bonding.html">Dual-SIM bonding</a> - two carriers across the gaps.</li>
+  <li><a href="approaches/03-store-and-forward.html">Store-and-forward</a> - graceful degradation through dead zones.</li>
+  <li><a href="approaches/04-satellite.html">Satellite</a> - guaranteed fallback, plus an advocacy angle.</li>
+  <li><a href="approaches/05-mesh-lora.html">Mesh / LoRa relay</a> - community infrastructure, longer term.</li>
+</ol>
+
+<details>
+<summary>What funding would unlock, in stages</summary>
+<ol>
+  <li><strong>Evidence phase</strong> (near-zero cost): log both corridors end-to-end, publish the blackspot maps as open data.</li>
+  <li><strong>Pilot kit</strong> (~$490 budget build): a single-modem gateway + antenna to validate the antenna gain hypothesis on a real service.</li>
+  <li><strong>Group kit</strong> (~$1,790): the dual-modem bonded build for shared carriage connectivity.</li>
+  <li><strong>Advocacy</strong>: take the evidence to V/Line to make the case for carriage-mounted solutions.</li>
+</ol>
+</details>
+
+<footer><a href="index.html">← Docs hub</a> · <a href="rides.html">Signal rides</a> · <a href="hardware-inventory.html">Hardware inventory</a></footer>
+
+</body>
+</html>
